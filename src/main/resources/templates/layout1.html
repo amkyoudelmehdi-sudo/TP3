@@ -1,10 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>TP Spring MVC</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.8/css/bootstrap.min.css">
+    <script src="/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
-$END$
+<nav class="navbar navbar-expand navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/}">TP Spring MVC</a>
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/index}">Products</a>
+            </li>
+        </ul>
+        <span class="text-white me-3" sec:authentication="name"></span>
+        <form method="post" th:action="@{/logout}">
+            <button class="btn btn-light" type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div layout:fragment="content1"></div>
+
 </body>
 </html>

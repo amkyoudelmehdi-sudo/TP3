@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout1}">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+</head>
+<body>
+<div class="p-3" layout:fragment="content1">
+    <a class="btn btn-primary mb-3" sec:authorize="hasRole('ADMIN')"
+       th:href="@{/newProduct}">New Product</a>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th><th>Name</th><th>Price</th><th>Quantity</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p:${productList}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.quantity}"></td>
+            <td>
+                <a class="btn btn-danger" sec:authorize="hasRole('ADMIN')"
+                   onclick="return confirm('Etes vous sure?')"
+                   th:href="@{/delete(id=${p.id})}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
